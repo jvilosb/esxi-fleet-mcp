@@ -1,0 +1,33 @@
+# Registro de la flota. Copia a hosts.yaml y ajusta.
+defaults:
+  user: mcp-readonly
+  port: 443
+  verify_ssl: false
+  timeout: 20
+
+max_workers: 8
+cache_ttl: 30
+
+hosts:
+  - id: acme-madrid
+    client: Acme
+    site: Madrid
+    host: 192.0.2.20
+    password_env: ESXI_ACME_MADRID_PASSWORD
+    tags: [produccion]
+
+  - id: beta-bilbao
+    client: Beta
+    site: Bilbao
+    host: 198.51.100.30
+    password_env: ESXI_BETA_BILBAO_PASSWORD
+    tags: [produccion, erp]
+
+  - id: gamma-lisboa
+    client: Gamma
+    site: Lisboa
+    host: 203.0.113.10
+    user: readonly
+    password_env: ESXI_GAMMA_LISBOA_PASSWORD
+    verify_ssl: true
+    ca_bundle: /etc/ssl/certs/gamma-esxi-ca.pem
